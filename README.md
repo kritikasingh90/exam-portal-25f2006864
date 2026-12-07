@@ -85,3 +85,12 @@ Keep `emp.db` private because it can contain account and examination records. It
 - **Admin:** manages courses, examinations, rubrics, examiner approvals and assignments, timelines, records, bookings, and rescheduling.
 - **Examiner:** registers for approval, manages assigned examination slots, evaluates students booked into their slots, and publishes results.
 - **Student:** registers, books and cancels eligible examination slots, views booking history, and sees published results.
+
+
+```
+### Project Setup Notes
+- Database: SQLite
+- Framework: Flask
+- Run command: python app.py
+
+```
