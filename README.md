@@ -101,3 +101,7 @@ Keep `emp.db` private because it can contain account and examination records. It
 ## Contributing
 
 See [CONTRIBUTING.md](CONTRIBUTING.md). For security reports, see [SECURITY.md](SECURITY.md).
+
+## License
+
+This project is licensed under the [MIT License](LICENSE).
