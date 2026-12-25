@@ -27,6 +27,7 @@
     {% if rubrics %}
     <form method="POST"
           action="{{ url_for('save_evaluation', booking_id=booking.booking_id) }}">
+<input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
 
         <h5>Rubric-wise Marks</h5>
 

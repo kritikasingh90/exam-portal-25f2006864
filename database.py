@@ -3,8 +3,6 @@ import os
 import sqlite3
 from pathlib import Path
 
-from werkzeug.security import generate_password_hash
-
 PROJECT_DIR = Path(__file__).resolve().parent
 DATABASE_NAME = str(
     Path(os.environ.get("EMP_DATABASE", PROJECT_DIR / "emp.db")).expanduser().resolve()
@@ -303,26 +301,6 @@ def create_tables():
     print("Database tables created successfully!")
 
 
-def ensure_admin():
-    """Create the default Admin if no Admin exists yet."""
-    conn = sqlite3.connect(DATABASE_NAME, timeout=30)
-    try:
-        if conn.execute("SELECT 1 FROM users WHERE role = 'admin'").fetchone():
-            return
-
-        conn.execute("""
-            INSERT INTO users (username, email, password_hash, role)
-            VALUES (?, ?, ?, 'admin')
-        """, (
-            "admin",
-            "admin@emp.local",
-            generate_password_hash(os.environ.get("ADMIN_PASSWORD", "admin12345"))
-        ))
-        conn.commit()
-    finally:
-        conn.close()
-
 
 if __name__ == "__main__":
     create_tables()
-    ensure_admin()

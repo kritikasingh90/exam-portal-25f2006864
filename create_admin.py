@@ -2,10 +2,11 @@
 import sqlite3
 from getpass import getpass
 from werkzeug.security import generate_password_hash
-from database import DATABASE_NAME
+from database import DATABASE_NAME, create_tables
 
 
 def create_admin():
+    create_tables()
 
     conn = sqlite3.connect(DATABASE_NAME, timeout=30)
     conn.execute("PRAGMA foreign_keys = ON")
@@ -34,8 +35,8 @@ def create_admin():
             print("All fields are required!")
             return
 
-        if len(password) < 8:
-            print("Password must contain at least 8 characters!")
+        if len(password) < 12:
+            print("Password must contain at least 12 characters!")
             return
 
         if password != confirm_password:

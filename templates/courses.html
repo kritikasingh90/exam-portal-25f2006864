@@ -27,10 +27,7 @@
                 Examination Management Portal
             </a>
 
-            <a href="{{ url_for('logout') }}"
-               class="btn btn-light btn-sm">
-                Logout
-            </a>
+            <form method="POST" action="{{ url_for('logout') }}" class="d-inline"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><button type="submit" class="btn btn-light btn-sm">Logout</button></form>
 
         </div>
     </nav>
@@ -79,6 +76,7 @@
 
                         <form method="POST"
                               action="{{ url_for('add_course') }}">
+<input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
 
                             <div class="mb-3">
 
@@ -249,6 +247,7 @@
                                                         action="{{ url_for('delete_course', course_id=course['id']) }}"
                                                         class="d-inline"
                                                     >
+<input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
 
                                                         <button
                                                             type="submit"

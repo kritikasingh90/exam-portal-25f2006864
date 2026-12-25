@@ -21,6 +21,7 @@
             <p><strong>Current Date:</strong> {{ booking.exam_date }}</p>
 
             <form method="POST">
+<input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
                 <label class="form-label">Select New Slot</label>
 
                 <select name="slot_id" class="form-select" required>

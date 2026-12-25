@@ -11,6 +11,7 @@
     {% include '_flash_messages.html' %}
     <h3 class="mb-3">Edit Profile</h3>
     <form method="POST">
+<input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
         <label class="form-label">Name</label>
         <input type="text" name="name" class="form-control mb-3" value="{{ student.name or '' }}" required>
         <label class="form-label">Email</label>

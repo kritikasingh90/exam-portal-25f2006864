@@ -16,6 +16,7 @@
         Current examiner: {{ slot.examiner_name }}
     </p>
     <form method="POST">
+<input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
         <label class="form-label">New Examiner</label>
         <select name="examiner_id" class="form-select mb-3" required>
             <option value="">Select Examiner</option>

@@ -13,7 +13,7 @@
 <nav class="navbar navbar-dark bg-primary">
     <div class="container">
         <span class="navbar-brand">Examination Management Portal</span>
-        <a href="{{ url_for('logout') }}" class="btn btn-light btn-sm">Logout</a>
+        <form method="POST" action="{{ url_for('logout') }}" class="d-inline"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><button type="submit" class="btn btn-light btn-sm">Logout</button></form>
     </div>
 </nav>
 
@@ -32,6 +32,7 @@
 
         <div class="card-body">
             <form method="POST" action="{{ url_for('assign_examiner') }}">
+<input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
 
                 <div class="mb-3">
                     <label class="form-label">Examination</label>
