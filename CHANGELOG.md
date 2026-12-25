@@ -4,6 +4,8 @@ All notable changes to this project are documented here.
 
 ## Unreleased
 
+## v0.1.0 — 2026-12-25
+
 ### Security
 
 - Removed the automatically created default admin account. The first admin
@@ -16,3 +18,5 @@ All notable changes to this project are documented here.
 
 - Automated security tests (`tests/`) and GitHub Actions CI.
 - CONTRIBUTING, SECURITY, and CODE_OF_CONDUCT documents.
+- Fictional demo data (`seed_demo.py`) and booking-flow integration tests.
+- MIT License.

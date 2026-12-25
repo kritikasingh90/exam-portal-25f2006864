@@ -1,4 +1,13 @@
-# MAD-1 Examination Management Portal
+# Examination Management Portal
+
+[![Tests](https://github.com/kritikasingh90/exam-portal-25f2006864/actions/workflows/tests.yml/badge.svg)](https://github.com/kritikasingh90/exam-portal-25f2006864/actions/workflows/tests.yml)
+
+An independent, open-source web portal for running viva, practical, and
+project-demo examinations: examiner approvals and assignments, appointment
+slots, student bookings, rubric-based evaluation, and published results.
+
+> This is an independent open-source project. It is not affiliated with or
+> endorsed by any university or institution.
 
 A Flask and SQLite portal for managing examinations, examiner approvals and assignments, appointment slots, student bookings, evaluations, and published results.
 
@@ -82,6 +91,17 @@ tests/                 Automated tests (python -m pytest -q)
 ```
 
 Keep `emp.db` private because it can contain account and examination records. It is not needed in a fresh source-code installation; `database.py` creates a new database.
+
+## Try the demo (fictional data)
+
+```bash
+python seed_demo.py
+python app.py
+```
+
+This creates fictional demo accounts (`demo_admin`, `demo_examiner`,
+`demo_student`) with a demo course, examination, rubrics, and bookable slots.
+The script prints the demo password. Never use demo accounts in production.
 
 ## Roles
 
