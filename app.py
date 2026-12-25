@@ -11,11 +11,12 @@ from flask import (
     redirect,
     url_for,
     session,
-    flash
+    flash,
+    abort
 )
 
 from werkzeug.security import check_password_hash, generate_password_hash
-from database import DATABASE_NAME, create_tables, ensure_admin
+from database import DATABASE_NAME, create_tables
 
 
 app = Flask(__name__)
@@ -25,10 +26,37 @@ app = Flask(__name__)
 app.config["SECRET_KEY"] = os.environ.get("FLASK_SECRET_KEY") or secrets.token_hex(32)
 app.config["SESSION_COOKIE_HTTPONLY"] = True
 app.config["SESSION_COOKIE_SAMESITE"] = "Lax"
+app.config["SESSION_COOKIE_SECURE"] = os.environ.get(
+    "FLASK_COOKIE_SECURE", ""
+).strip().lower() in {"1", "true", "yes"}
+
+
+def _csrf_token():
+    token = session.get("_csrf_token")
+    if not token:
+        token = secrets.token_urlsafe(32)
+        session["_csrf_token"] = token
+    return token
+
+
+@app.context_processor
+def inject_csrf_token():
+    return {"csrf_token": _csrf_token}
+
+
+@app.before_request
+def csrf_protect():
+    if request.method == "POST":
+        expected = session.get("_csrf_token", "")
+        supplied = (
+            request.form.get("csrf_token", "")
+            or request.headers.get("X-CSRFToken", "")
+        )
+        if not expected or not secrets.compare_digest(expected, supplied):
+            abort(403)
 
 
 create_tables()
-ensure_admin()
 
 
 def get_db_connection():
@@ -2466,7 +2494,7 @@ def delete_slot(slot_id):
 
 
 
-@app.route("/logout")
+@app.route("/logout", methods=["POST"])
 def logout():
 
     session.clear()

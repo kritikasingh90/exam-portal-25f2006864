@@ -63,6 +63,8 @@ $env:FLASK_SECRET_KEY = "paste-the-generated-value-here"
 python app.py
 ```
 
+There is no default admin account: the admin you create with `create_admin.py` (minimum 12-character password) is the first admin. For HTTPS deployments also set `FLASK_COOKIE_SECURE=1`.
+
 The app starts with debug mode off. For local debugging only, set `FLASK_DEBUG=1`. Open <http://127.0.0.1:5000> and sign in with the admin account you created. Admins approve examiner registrations; students can register and sign in directly.
 
 ## Project structure
@@ -76,6 +78,7 @@ README.md              Setup and project notes
 templates/             Jinja2 pages for each role and feature
 static/                Static assets, when present
 emp.db                 Local application data, created by database.py
+tests/                 Automated tests (python -m pytest -q)
 ```
 
 Keep `emp.db` private because it can contain account and examination records. It is not needed in a fresh source-code installation; `database.py` creates a new database.
@@ -94,3 +97,7 @@ Keep `emp.db` private because it can contain account and examination records. It
 - Run command: python app.py
 
 ```
+
+## Contributing
+
+See [CONTRIBUTING.md](CONTRIBUTING.md). For security reports, see [SECURITY.md](SECURITY.md).

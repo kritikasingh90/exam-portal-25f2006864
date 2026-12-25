@@ -21,10 +21,7 @@
             Examination Management Portal
         </span>
 
-        <a href="{{ url_for('logout') }}"
-           class="btn btn-light btn-sm">
-            Logout
-        </a>
+        <form method="POST" action="{{ url_for('logout') }}" class="d-inline"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><button type="submit" class="btn btn-light btn-sm">Logout</button></form>
     </div>
 </nav>
 
@@ -44,6 +41,7 @@
         <div class="card-header">Add Examiner</div>
         <div class="card-body">
             <form method="POST" action="{{ url_for('add_examiner') }}" class="row g-2">
+<input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
                 <div class="col-md-3"><input name="examiner_id" class="form-control" placeholder="Examiner ID" required></div>
                 <div class="col-md-3"><input name="name" class="form-control" placeholder="Name" required></div>
                 <div class="col-md-3"><input name="username" class="form-control" placeholder="Username" required></div>
@@ -118,6 +116,7 @@
 
                                 <form method="POST"
                                       action="{{ url_for('approve_examiner', examiner_id=examiner.id) }}">
+<input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
 
                                     <button type="submit"
                                             class="btn btn-success btn-sm">
@@ -130,6 +129,7 @@
 
                                 <form method="POST"
                                       action="{{ url_for('deactivate_examiner', examiner_id=examiner.id) }}">
+<input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
 
                                     <button type="submit"
                                             class="btn btn-danger btn-sm">

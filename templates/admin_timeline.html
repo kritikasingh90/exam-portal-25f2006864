@@ -30,6 +30,7 @@
 
         <div class="card-body">
             <form method="POST" action="{{ url_for('admin_timeline') }}">
+<input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
                 <input type="hidden" name="examination_id" value="{{ exam.id }}">
 
                 <div class="mb-3">

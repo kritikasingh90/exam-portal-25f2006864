@@ -20,10 +20,7 @@
             Examination Management Portal
         </span>
 
-        <a href="{{ url_for('logout') }}"
-           class="btn btn-light btn-sm">
-            Logout
-        </a>
+        <form method="POST" action="{{ url_for('logout') }}" class="d-inline"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><button type="submit" class="btn btn-light btn-sm">Logout</button></form>
     </div>
 </nav>
 
@@ -110,6 +107,7 @@
                             <td>
     <form method="POST"
           action="{{ url_for('book_slot', slot_id=slot.slot_id) }}">
+<input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
 
         <button type="submit" class="btn btn-primary btn-sm">
             Book Slot
